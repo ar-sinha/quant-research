@@ -1,0 +1,27 @@
+"""usage: 08_charts.py RESULTSDIR"""
+import sys,pandas as pd,matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
+R=sys.argv[1];t=pd.read_csv(R+'/broker_ranked.csv',index_col=0)
+SF='#fcfcfb';INK='#0b0b0b';MU='#52514e';GR='#e1e0d9';BL='#257de0';AX='#a9a89f'
+plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'figure.facecolor':SF,'axes.facecolor':SF,'text.color':INK,'axes.labelcolor':MU,'xtick.color':MU,'ytick.color':INK})
+def base(ax):
+    for s in ('top','right','left'): ax.spines[s].set_visible(False)
+    ax.spines['bottom'].set_color(GR);ax.tick_params(length=0);ax.grid(axis='x',color=GR,lw=.8);ax.set_axisbelow(True)
+d=t[t.target_calls>=100].sort_values('hit_skill');y=range(len(d))
+f,ax=plt.subplots(figsize=(9.5,7));base(ax)
+ax.hlines(y,d.exp_target_hit*100,d.target_hit*100,color=GR,lw=4)
+ax.scatter(d.exp_target_hit*100,y,s=62,facecolor=SF,edgecolor=AX,lw=2,zorder=3,label='What similar stocks did (same rise needed, same dates)')
+ax.scatter(d.target_hit*100,y,s=74,color=BL,edgecolor=SF,lw=1.5,zorder=4,label="The house's calls")
+for i,(h,e,s) in enumerate(zip(d.target_hit,d.exp_target_hit,d.hit_skill)): ax.text(82,i,f'{s*100:+.1f}',va='center',ha='right',color=INK)
+ax.text(82,len(d)-.25,'Gap, points',ha='right',color=MU,fontsize=9)
+ax.set_yticks(list(y),[f'{b}  ({int(n):,})' for b,n in zip(d.index,d.target_calls)]);ax.set_xlim(44,82.5);ax.set_xticks(range(45,80,5));ax.xaxis.set_major_formatter('{x:.0f}%')
+ax.set_xlabel('Share of targets touched within 12 months. Number of calls in brackets.')
+f.suptitle('Most hit rates match what similar stocks did anyway',x=.02,ha='left',fontsize=14,fontweight='bold');f.legend(*ax.get_legend_handles_labels(),loc='upper left',bbox_to_anchor=(.015,.95),ncol=2,frameon=False,fontsize=9.5)
+f.tight_layout(rect=(0,0,1,.92));f.savefig(R+'/chart1_target_hit.png',dpi=160)
+d=t.sort_values('beat_similar');y=range(len(d));f,ax=plt.subplots(figsize=(9.5,7));base(ax)
+ax.axvline(50,color=AX,lw=1.2);ax.hlines(y,(d.beat_similar-1.96*d.beat_similar_se)*100,(d.beat_similar+1.96*d.beat_similar_se)*100,color=BL,lw=2,alpha=.55)
+ax.scatter(d.beat_similar*100,y,s=74,color=BL,edgecolor=SF,lw=1.5,zorder=3)
+for i,v in enumerate(d.beat_similar): ax.text(74,i,f'{v*100:.0f}%',va='center',ha='right')
+ax.text(50,len(d)-.3,'coin toss',ha='center',color=MU,fontsize=9)
+ax.set_yticks(list(y),[f'{b}  ({int(n):,})' for b,n in zip(d.index,d.calls)]);ax.set_xlim(30,74.5);ax.xaxis.set_major_formatter('{x:.0f}%')
+ax.set_xlabel('Share of calls that beat the typical similar stock over 12 months, with 95% ranges. Calls in brackets.')
+f.suptitle('Few houses can be told apart from a coin toss',x=.02,ha='left',fontsize=14,fontweight='bold');f.tight_layout(rect=(0,0,1,.95));f.savefig(R+'/chart2_beat_similar.png',dpi=160)

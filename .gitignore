@@ -1,0 +1,4 @@
+# Index data belongs to NSE Indices and is not republished here
+**/data/*.csv
+**/results/rolling_*y_common.csv
+__pycache__/
