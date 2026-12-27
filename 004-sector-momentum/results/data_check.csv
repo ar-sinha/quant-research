@@ -1,0 +1,19 @@
+index,against,days,from,to,max_diff,days_off_by_0.1%
+nifty_50,study 001 TRI,6455,2001-01-01,2026-12-18,0.0,0
+nifty_100,study 001 TRI,5956,2003-01-01,2026-12-18,0.0,0
+nifty_midcap_150,study 001 TRI,5387,2005-04-01,2026-12-18,0.0,0
+nifty_smallcap_250,study 001 TRI,5387,2005-04-01,2026-12-18,0.0,0
+nifty_auto,NSE daily files,3345,2013-01-01,2026-08-17,0.0,0
+nifty_private_bank,NSE daily files,2616,2016-01-05,2026-08-17,0.0,0
+nifty_psu_bank,NSE daily files,3345,2013-01-01,2026-08-17,0.0,0
+nifty_fmcg,NSE daily files,3345,2013-01-01,2026-08-17,0.0,0
+nifty_it,NSE daily files,3345,2013-01-01,2026-08-17,0.0,0
+nifty_metal,NSE daily files,3345,2013-01-01,2026-08-17,0.0,0
+nifty_realty,NSE daily files,3345,2013-01-01,2026-08-17,0.0,0
+nifty_energy,NSE daily files,3345,2013-01-01,2026-08-17,0.0,0
+nifty_healthcare,NSE daily files,1411,2016-07-07,2026-08-17,0.0,0
+nifty_infrastructure,NSE daily files,3345,2013-01-01,2026-08-17,0.0,0
+nifty_financial_services,NSE daily files,3345,2013-01-01,2026-08-17,0.0,0
+nifty_oil_gas,NSE daily files,1618,2016-07-07,2026-08-17,0.0,0
+nifty_commodities,NSE daily files,3345,2013-01-01,2026-08-17,0.0,0
+nifty_500,NSE daily files,3317,2013-02-08,2026-08-17,0.0,0
